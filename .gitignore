@@ -1,0 +1,20 @@
+# Local data, outputs and model artifacts
+/data/
+/results/
+/local/
+*.gguf
+*.safetensors
+
+# Python and local secrets
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+
+# Editor and operating-system files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

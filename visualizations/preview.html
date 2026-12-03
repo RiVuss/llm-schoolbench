@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM za szkolną ławą — dwa kierunki</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#fff;color:#18212e;font:16px/1.5 system-ui,sans-serif}
+  main{max-width:1180px;margin:auto;padding:48px 28px 64px}header{margin-bottom:32px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:#7152e8}
+  h1{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.04em;margin:12px 0}
+  p{color:#677182;max-width:760px}section{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  article{min-width:0}video{display:block;width:100%;aspect-ratio:4/5;background:white;border:1px solid #e5e8ed;border-radius:12px}
+  h2{font-size:19px;margin:18px 0 6px}article p{margin:0 0 12px;font-size:14px}
+  a{color:#5633c9;text-underline-offset:4px}nav{display:flex;gap:20px;font-size:14px}
+  @media(max-width:720px){main{padding:28px 20px}section{grid-template-columns:1fr;gap:32px}}
+</style>
+<main>
+  <header><span class="eyebrow">LLM ZA SZKOLNĄ ŁAWĄ / MOTION STUDIES</span>
+  <h1>Wyniki w ruchu.</h1>
+  <p>Pełna stawka dziesięciu konfiguracji. Wspólny zegar, rosnące linie poprawnych odpowiedzi i champion wyłoniony dopiero po ostatnim finiszu.</p></header>
+  <article style="max-width:640px;margin:0 auto 56px">
+    <video controls loop muted playsinline preload="metadata" poster="04-full-race/poster.png"><source src="04-full-race/video.mp4" type="video/mp4"></video>
+    <h2>04 / Pełna stawka i champion</h2>
+    <p>Wersja aktualna. Wszystkie dziesięć głównych konfiguracji, postęp każdego modelu i finałowy zwycięzca.</p>
+    <nav><a href="04-full-race/video.mp4">MP4</a><a href="04-full-race/preview.gif">GIF</a><a href="04-full-race/README.md">Opis i dane</a></nav>
+  </article>
+  <details><summary style="margin-bottom:24px;color:#677182">Poprzedni wyścig czterech konfiguracji</summary>
+  <article style="max-width:640px;margin:0 auto 56px">
+    <video controls loop muted playsinline preload="metadata" poster="03-race/poster.png"><source src="03-race/video.mp4" type="video/mp4"></video>
+    <h2>03 / Wyścig poprawnych odpowiedzi</h2>
+    <p>Nowa wersja. Cztery konfiguracje, rosnący wynik, kamera rozszerzająca oś czasu.</p>
+    <nav><a href="03-race/video.mp4">MP4</a><a href="03-race/preview.gif">GIF</a><a href="03-race/README.md">Jak odtworzono przebiegi</a></nav>
+  </article>
+  </details>
+  <details><summary style="margin-bottom:24px;color:#677182">Poprzednie, odrzucone kierunki</summary>
+  <section>
+    <article>
+      <video controls loop muted playsinline preload="metadata" poster="01-ranking/poster.png"><source src="01-ranking/video.mp4" type="video/mp4"></video>
+      <h2>01 / Dobry wynik. W jakim czasie?</h2>
+      <p>Dziesięć konfiguracji. Najpierw skuteczność, potem koszt czasowy.</p>
+      <nav><a href="01-ranking/video.mp4">MP4</a><a href="01-ranking/preview.gif">GIF</a><a href="01-ranking/poster.png">Plansza</a></nav>
+    </article>
+    <article>
+      <video controls loop muted playsinline preload="metadata" poster="02-thinking/poster.png"><source src="02-thinking/video.mp4" type="video/mp4"></video>
+      <h2>02 / Czy warto poczekać?</h2>
+      <p>Gemma E4B: co zyskujemy i jak długo czekamy przy włączonym myśleniu.</p>
+      <nav><a href="02-thinking/video.mp4">MP4</a><a href="02-thinking/preview.gif">GIF</a><a href="02-thinking/poster.png">Plansza</a></nav>
+    </article>
+  </section>
+  </details>
+  <p style="font-size:13px;margin-top:40px">Źródło: pełne lokalne przebiegi na zbiorze LLMzSzŁ (UAM), 18 821 pytań. Animacja odsłania wartości końcowe, nie odtwarza postępu eksperymentu. <a href="README.md">Metoda i pliki źródłowe</a>.</p>
+</main>
+</html>

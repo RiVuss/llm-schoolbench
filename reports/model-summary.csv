@@ -1,0 +1,12 @@
+run,model,quantization,mode,questions,correct,valid,accuracy,total_response_seconds,mean_response_seconds
+basal-11b-choice-v2,basal 2.0 max 11B,Q5_K_M,"decision, option keys hidden",18821,12483,18821,0.6632485,7190.707,0.382058
+four-model-full-omni-max,basal-omni 1.0 max,Q6_K,decision,18821,12439,18821,0.66091068,20321.691,1.079735
+gemma-e4b-think512-full,Gemma 4 E4B,Q4,"reasoning budget 512, llama.cpp",18821,12238,18821,0.65023112,110944.206,5.894703
+four-model-full-bielik-11b,Bielik 11B v3.2,Q4_K_M,structured generation,18821,12044,18821,0.63992349,29315.568,1.557599
+gemma-12b-fast,Gemma 4 12B,Q4,"thinking off, Ollama",18821,12017,18821,0.63848892,29733.483,1.579804
+basal-4.5b-choice-v2,basal 2.0 4.5B,Q5_K_M,"decision, option keys hidden",18821,10885,18821,0.57834334,2157.065,0.114609
+basal-4.5b-full,basal 2.0 4.5B,Q5_K_M,"earlier run, option keys shown",18821,10865,18821,0.5772807,4471.332,0.237571
+four-model-full-omni-preview,basal-omni 2.0 mini preview,Q6_K,experimental one-way GGUF,18821,10666,18821,0.5667074,6443.548,0.342359
+gemma-e4b-fast,Gemma 4 E4B,Q4,"thinking off, Ollama",18821,10561,18821,0.56112853,8170.045,0.434092
+bielik-one-full,Bielik-One 4B r1,Q4_K_M,"community GGUF, decision tokens",18821,10491,18821,0.55740928,3179.07,0.168911
+four-model-full-bielik-4.5b,Bielik 4.5B v3.0,Q8_0,structured generation,18821,10212,18821,0.54258541,8129.042,0.431913
