@@ -56,7 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=ROOT/'data'/'llmzszl-test.jsonl')
     parser.add_argument('--results', type=Path, default=ROOT/'results')
-    parser.add_argument('--output', type=Path, default=ROOT/'reports'/'model-summary.csv')
+    parser.add_argument('--output', type=Path, default=ROOT/'results'/'historical-model-summary.csv')
     args = parser.parse_args()
     if hashlib.sha256(args.data.read_bytes()).hexdigest() != DATASET_SHA256:
         raise ValueError('Dataset checksum does not match the recorded experiment')

@@ -1,0 +1,219 @@
+{
+  "experiment": "Fixed probability-margin cascades",
+  "dataset": {
+    "name": "LLMzSzL",
+    "split": "test",
+    "sha256": "d4d77f93cbee2c4022ccc2e1f04c248793e779d814d38ac77f00516a86ffd232"
+  },
+  "hardware": "NVIDIA GeForce RTX 3070 8 GB",
+  "protocol": {
+    "margin": "Flash probability of its highest-ranked option minus its second-highest probability",
+    "gate": "Escalate when margin is strictly below threshold_pp / 100. Apply the rule independently to each question.",
+    "flash-basal": "Escalated questions use the Basal answer. Other questions use the Flash answer.",
+    "flash-omni-basal": "Escalated questions use Omni as a second opinion. Basal supplies the answer only when Flash and Omni disagree.",
+    "selection": "The round thresholds of 20 and 50 percentage points were retained after an exploratory threshold sweep.",
+    "timing": "Offline replay. Sum the measured Flash HTTP response time and the measured native decode times for any routed Omni and Basal calls. Model loading and switching are excluded.",
+    "comparison": "Use baselines and cascades from the same scope."
+  },
+  "models": {
+    "flash": {
+      "name": "d3-flash Q4",
+      "gpu_layers": [
+        33,
+        33
+      ],
+      "source": "results/d3-flash-q4-vote3-full/answers.jsonl",
+      "readout": "first pass in the original option order"
+    },
+    "omni": {
+      "name": "Basal Omni 2.0 Mini Q5",
+      "gpu_layers": [
+        43,
+        43
+      ],
+      "source": "results/basal-omni-2-mini-q5-native-all-gpu-full/answers.jsonl",
+      "readout": "single pass"
+    },
+    "basal": {
+      "name": "Basal 3.0 Max Q5",
+      "gpu_layers": [
+        39,
+        51
+      ],
+      "source": "results/basal-3-max-q5-native-gpu39-full/answers.jsonl",
+      "readout": "single pass"
+    }
+  },
+  "scopes": {
+    "full": {
+      "description": "Entire benchmark test split",
+      "question_count": 18821,
+      "baselines": {
+        "flash": {
+          "question_count": 18821,
+          "correct": 12979,
+          "accuracy_pct": 68.960204,
+          "mean_response_ms": 68.639669,
+          "response_time_sum_seconds": 1291.867216
+        },
+        "omni": {
+          "question_count": 18821,
+          "correct": 11830,
+          "accuracy_pct": 62.855321,
+          "mean_response_ms": 20.524996,
+          "response_time_sum_seconds": 386.300951
+        },
+        "basal": {
+          "question_count": 18821,
+          "correct": 13150,
+          "accuracy_pct": 69.868764,
+          "mean_response_ms": 271.722894,
+          "response_time_sum_seconds": 5114.096584
+        }
+      },
+      "variants": [
+        {
+          "id": "flash-basal-20pp",
+          "strategy": "flash-basal",
+          "threshold_pp": 20,
+          "question_count": 18821,
+          "correct": 13468,
+          "accuracy_pct": 71.558366,
+          "mean_response_ms": 139.799855,
+          "response_time_sum_seconds": 2631.173069,
+          "basal_calls": 4924,
+          "basal_call_pct": 26.162266,
+          "omni_calls": 0,
+          "omni_call_pct": 0.0
+        },
+        {
+          "id": "flash-omni-basal-20pp",
+          "strategy": "flash-omni-basal",
+          "threshold_pp": 20,
+          "question_count": 18821,
+          "correct": 13371,
+          "accuracy_pct": 71.042984,
+          "mean_response_ms": 115.57754,
+          "response_time_sum_seconds": 2175.284871,
+          "basal_calls": 2874,
+          "basal_call_pct": 15.270177,
+          "omni_calls": 4924,
+          "omni_call_pct": 26.162266
+        },
+        {
+          "id": "flash-basal-50pp",
+          "strategy": "flash-basal",
+          "threshold_pp": 50,
+          "question_count": 18821,
+          "correct": 13614,
+          "accuracy_pct": 72.334095,
+          "mean_response_ms": 195.758105,
+          "response_time_sum_seconds": 3684.363295,
+          "basal_calls": 8799,
+          "basal_call_pct": 46.75097,
+          "omni_calls": 0,
+          "omni_call_pct": 0.0
+        },
+        {
+          "id": "flash-omni-basal-50pp",
+          "strategy": "flash-omni-basal",
+          "threshold_pp": 50,
+          "question_count": 18821,
+          "correct": 13497,
+          "accuracy_pct": 71.712449,
+          "mean_response_ms": 145.792311,
+          "response_time_sum_seconds": 2743.957094,
+          "basal_calls": 4674,
+          "basal_call_pct": 24.833962,
+          "omni_calls": 8799,
+          "omni_call_pct": 46.75097
+        }
+      ]
+    },
+    "2019-2024": {
+      "description": "Exams from 2019 through 2024",
+      "question_count": 12103,
+      "baselines": {
+        "flash": {
+          "question_count": 12103,
+          "correct": 8362,
+          "accuracy_pct": 69.090308,
+          "mean_response_ms": 68.716643,
+          "response_time_sum_seconds": 831.677525
+        },
+        "omni": {
+          "question_count": 12103,
+          "correct": 7713,
+          "accuracy_pct": 63.728001,
+          "mean_response_ms": 20.549818,
+          "response_time_sum_seconds": 248.714447
+        },
+        "basal": {
+          "question_count": 12103,
+          "correct": 8547,
+          "accuracy_pct": 70.618855,
+          "mean_response_ms": 271.792617,
+          "response_time_sum_seconds": 3289.506038
+        }
+      },
+      "variants": [
+        {
+          "id": "flash-basal-20pp",
+          "strategy": "flash-basal",
+          "threshold_pp": 20,
+          "question_count": 12103,
+          "correct": 8685,
+          "accuracy_pct": 71.759068,
+          "mean_response_ms": 139.053968,
+          "response_time_sum_seconds": 1682.970171,
+          "basal_calls": 3129,
+          "basal_call_pct": 25.853094,
+          "omni_calls": 0,
+          "omni_call_pct": 0.0
+        },
+        {
+          "id": "flash-omni-basal-20pp",
+          "strategy": "flash-omni-basal",
+          "threshold_pp": 20,
+          "question_count": 12103,
+          "correct": 8619,
+          "accuracy_pct": 71.213749,
+          "mean_response_ms": 115.723245,
+          "response_time_sum_seconds": 1400.598429,
+          "basal_calls": 1853,
+          "basal_call_pct": 15.310254,
+          "omni_calls": 3129,
+          "omni_call_pct": 25.853094
+        },
+        {
+          "id": "flash-basal-50pp",
+          "strategy": "flash-basal",
+          "threshold_pp": 50,
+          "question_count": 12103,
+          "correct": 8817,
+          "accuracy_pct": 72.849707,
+          "mean_response_ms": 193.889683,
+          "response_time_sum_seconds": 2346.646831,
+          "basal_calls": 5570,
+          "basal_call_pct": 46.021648,
+          "omni_calls": 0,
+          "omni_call_pct": 0.0
+        },
+        {
+          "id": "flash-omni-basal-50pp",
+          "strategy": "flash-omni-basal",
+          "threshold_pp": 50,
+          "question_count": 12103,
+          "correct": 8731,
+          "accuracy_pct": 72.139139,
+          "mean_response_ms": 145.108035,
+          "response_time_sum_seconds": 1756.242553,
+          "basal_calls": 2976,
+          "basal_call_pct": 24.588945,
+          "omni_calls": 5570,
+          "omni_call_pct": 46.021648
+        }
+      ]
+    }
+  }
+}

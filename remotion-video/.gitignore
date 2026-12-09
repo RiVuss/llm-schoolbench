@@ -1,0 +1,6 @@
+/node_modules/
+/.npm-cache/
+/.tmp/
+/deliverables/*
+!/deliverables/fast-first-cutoff-labels.mp4
+!/deliverables/keyframes/

@@ -10,6 +10,6 @@ Sprawdzenia wykonane 2026-12-02:
 - Oficjalny tokenizer użyty na wszystkich 18 821 promptach: maksimum 1434 tokeny, brak specjalnych ciągów znaków w treści pytań i odpowiedzi. Wszystkie mieszczą się w limicie 4096 tokenów.
 - Próbny przebieg z pytaniami o 4, 5 i 6 odpowiedzi: 8/8 odpowiedzi poprawnie zapisanych jako dozwolone litery; powtórne uruchomienie poprawnie pominęło wykonane pozycje.
 - Niezależna próbka 100 pytań, seed 2026: 64 poprawne, średnia 0,309 s/zapytanie, projekcja 1,62 godz. na cały zbiór bez czasu uruchomienia. Wyniki: `results/bielik-one-validation-n100.json`.
-- `start-four-new.ps1 -DryRun` pokazuje wszystkie pięć przebiegów, bez rozpoczynania obliczeń.
+- `./scripts/queues/start-four-new.ps1 -DryRun` pokazuje wszystkie pięć przebiegów, bez rozpoczynania obliczeń.
 
 Ograniczenia: nie uruchomiono oficjalnego modelu BF16 przez vLLM i nie porównano odpowiedzi na identycznych pytaniach; kwantyzacja, wersja llama.cpp i wybór ustawień mogą zmieniać odpowiedzi, zwłaszcza blisko granicy decyzji. Próba 100 pytań nie jest oceną końcową. Czas zależy od obciążenia komputera. Źródła: https://github.com/speakleash/bielik-one ; https://huggingface.co/speakleash/Bielik-One-4B-r1 ; https://huggingface.co/jglowa/Bielik-One-4B-r1-GGUF

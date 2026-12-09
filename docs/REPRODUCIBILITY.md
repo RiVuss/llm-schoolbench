@@ -1,6 +1,6 @@
 # Odtwarzanie eksperymentu
 
-Repozytorium udostępnia kod, opis oraz zagregowany plik wyników. Oryginalny zbiór, konfiguracje pobrane od twórców modeli, wagi i szczegółowe wyniki pozostają lokalne. Dlatego nowa kopia repozytorium nie odtworzy wyników bez pozyskania tych plików lub ponownego wykonania przebiegów.
+Repozytorium zawiera kod i [zagregowane raporty](../reports/README.md). Oryginalny zbiór, konfiguracje pobrane od twórców modeli, wagi i szczegółowe wyniki są potrzebne do ponownego uruchomienia benchmarku. Raporty wystarczają do ponownego renderowania filmu.
 
 ## Dane
 
@@ -27,13 +27,10 @@ Z katalogu głównego projektu:
 
 ```powershell
 # Kontrola zależności i kolejności, bez uruchamiania modeli
-.\start-four-new.ps1 -DryRun
+./scripts/queues/start-four-new.ps1 -DryRun
 
 # Kolejka pięciu modeli, tylko po przygotowaniu zależności
-.\start-four-new.ps1
-
-# Samo wygenerowanie zestawienia z lokalnych pełnych wyników
-python scripts/summarize_results.py
+./scripts/queues/start-four-new.ps1
 
 # Kontrole kodu podsumowania bez modelu ani GPU
 python -m unittest discover -s tests
@@ -41,6 +38,13 @@ python -m unittest discover -s tests
 
 Kolejka pomija już zapisane odpowiedzi i zatrzymuje się przy błędzie; pełne wyniki trafiają do `results/`. Porty 18080 i 18081 muszą być dostępne w momencie uruchamiania odpowiednich modeli. Inne skrypty i ich argumenty opisuje [scripts/README.md](../scripts/README.md).
 
-## Wyniki do weryfikacji
+## Odtwarzanie raportów
 
-[model-summary.csv](../reports/model-summary.csv) jest agregatem wygenerowanym z lokalnych wyników, bez treści zadań. `scripts/summarize_results.py` wymaga danych oraz wszystkich 11 katalogów pełnych przebiegów wskazanych w kodzie; sprawdza integralność i nie generuje raportu na podstawie niepełnych wyników. Szczegółowe odpowiedzi i logi nie są rozprowadzane w repozytorium.
+Mając oryginalny zbiór i kompletne pliki `results/`, zweryfikuj opublikowane agregaty z katalogu głównego repozytorium.
+
+```powershell
+python remotion-video/tools/snapshot_benchmark.py --check
+python remotion-video/tools/snapshot_clock.py --check
+```
+
+Pierwszy skrypt weryfikuje sumę SHA-256 zbioru, zgodność kluczy, kompletność i unikalność indeksów oraz zapisane czasy. Porównuje dane pomiarowe z `reports/benchmark.json` i zestawienie z `reports/model-summary.csv`. CSV wykorzystuje również gotowy [raport stałych progów](../reports/cascade-fixed-thresholds.json). Drugi skrypt sprawdza zagregowany przebieg po osi czasu. Uruchom skrypty w tej kolejności bez `--check`, aby zapisać zaktualizowane agregaty.

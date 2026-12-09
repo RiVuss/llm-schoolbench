@@ -1,0 +1,379 @@
+{
+  "dataset": {
+    "name": "LLMzSzŁ",
+    "questions": 18821,
+    "sha256": "d4d77f93cbee2c4022ccc2e1f04c248793e779d814d38ac77f00516a86ffd232"
+  },
+  "configurations": [
+    {
+      "id": "basal3-vote",
+      "run": "basal-3-max-q5-vote3-full",
+      "label": "Basal 3.0 Max",
+      "quantization": "Q5_K_M",
+      "configuration": "Three option orders, majority vote",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 13211,
+      "totalSeconds": 15273.41649290116
+    },
+    {
+      "id": "basal3",
+      "run": "basal-3-max-q5-native-gpu39-full",
+      "label": "Basal 3.0 Max",
+      "quantization": "Q5_K_M",
+      "configuration": "Native two-way, 39/51 GPU layers",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 13150,
+      "totalSeconds": 5114.096583803068
+    },
+    {
+      "id": "flash-vote",
+      "run": "d3-flash-q4-vote3-full",
+      "label": "d3-flash",
+      "quantization": "Q4_K_M",
+      "configuration": "Three option orders, majority vote",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 13125,
+      "totalSeconds": 3790.224837901711
+    },
+    {
+      "id": "flash",
+      "run": "d3-flash-q4-full",
+      "label": "d3-flash",
+      "quantization": "Q4_K_M",
+      "configuration": "One option order",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 12979,
+      "totalSeconds": 1290.1246031000046
+    },
+    {
+      "id": "basal-11b-choice-v2",
+      "run": "basal-2-max-q5-native-gpu39-full",
+      "label": "Basal 2.0 Max",
+      "quantization": "Q5_K_M",
+      "configuration": "Native causal, 39/51 GPU layers",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 12510,
+      "totalSeconds": 5084.019720198994
+    },
+    {
+      "id": "four-model-full-omni-max",
+      "run": "four-model-full-omni-max",
+      "label": "basal-omni 1.0 Max",
+      "quantization": "Q6_K",
+      "configuration": "Decision",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 12439,
+      "totalSeconds": 20321.690573
+    },
+    {
+      "id": "gemma-e4b-think512-full",
+      "run": "gemma-e4b-think512-full",
+      "label": "Gemma 4 E4B",
+      "quantization": "Q4",
+      "configuration": "Reasoning budget 512, llama.cpp",
+      "mode": "generative",
+      "questions": 18821,
+      "correct": 12238,
+      "totalSeconds": 110944.20571
+    },
+    {
+      "id": "four-model-full-bielik-11b",
+      "run": "ollama-gpu-retest/bielik-11b/gpu-46-full",
+      "label": "Bielik 11B v3.2",
+      "quantization": "Q4_K_M",
+      "configuration": "Structured generation, 46 GPU layers",
+      "mode": "generative",
+      "questions": 18821,
+      "correct": 12044,
+      "totalSeconds": 14156.787734004902
+    },
+    {
+      "id": "gemma",
+      "run": "gemma-12b-fast",
+      "label": "Gemma 4 12B",
+      "quantization": "Q4",
+      "configuration": "Thinking off, Ollama",
+      "mode": "generative",
+      "questions": 18821,
+      "correct": 12017,
+      "totalSeconds": 29733.483371
+    },
+    {
+      "id": "d3-mini-vote",
+      "run": "d3-mini-q4-vote3-full",
+      "label": "d3-mini",
+      "quantization": "Q4_K_M",
+      "configuration": "Three option orders, majority vote",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 11995,
+      "totalSeconds": 2532.9585409039864
+    },
+    {
+      "id": "d3",
+      "run": "d3-mini-q4-full",
+      "label": "d3-mini",
+      "quantization": "Q4_K_M",
+      "configuration": "Decision",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 11902,
+      "totalSeconds": 983.1387224993086
+    },
+    {
+      "id": "pplx-decider",
+      "run": "pplx-decider-flash-v13-q4-full",
+      "label": "PPLX Decider Flash v13",
+      "quantization": "Q4_K_M",
+      "configuration": "One option order",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 11864,
+      "totalSeconds": 849.5157442050986
+    },
+    {
+      "id": "clef-flash",
+      "run": "clef-flash-q4-full",
+      "label": "Clef Flash",
+      "quantization": "Q4_K_M",
+      "configuration": "One option order",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 11857,
+      "totalSeconds": 1598.296080101747
+    },
+    {
+      "id": "q5-two-way-omni-mini-full",
+      "run": "basal-omni-2-mini-q5-native-all-gpu-full",
+      "label": "Basal Omni 2.0 Mini",
+      "quantization": "Q5_K_M",
+      "configuration": "Native two-way, 43/43 GPU layers",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 11830,
+      "totalSeconds": 386.30095079896273
+    },
+    {
+      "id": "bespoke-nimble",
+      "run": "bespoke-nimble-9b-v3-q4-full",
+      "label": "Bespoke Nimble 9B v3",
+      "quantization": "Q4_K_M",
+      "configuration": "One option order",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 11753,
+      "totalSeconds": 1795.5959211993031
+    },
+    {
+      "id": "q5-two-way-mini-full",
+      "run": "q5-two-way-mini-full",
+      "label": "Basal 3.0 Mini",
+      "quantization": "Q5_K_M",
+      "configuration": "Bidirectional",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 11335,
+      "totalSeconds": 1353.9865482007299
+    },
+    {
+      "id": "h2o-lightning",
+      "run": "h2o-lightning-v2-q8-full",
+      "label": "H2O Lightning v2",
+      "quantization": "Q8_0",
+      "configuration": "One option order",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 10967,
+      "totalSeconds": 816.8180610050331
+    },
+    {
+      "id": "basal-4.5b-choice-v2",
+      "run": "basal-4.5b-choice-v2",
+      "label": "Basal 2.0 4.5B",
+      "quantization": "Q5_K_M",
+      "configuration": "Decision, option keys hidden",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 10885,
+      "totalSeconds": 2157.064826
+    },
+    {
+      "id": "four-model-full-omni-preview",
+      "run": "four-model-full-omni-preview",
+      "label": "basal-omni 2.0 Mini Preview",
+      "quantization": "Q6_K",
+      "configuration": "Experimental one-way GGUF",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 10666,
+      "totalSeconds": 6443.547676
+    },
+    {
+      "id": "gemma-e4b-fast",
+      "run": "gemma-e4b-fast",
+      "label": "Gemma 4 E4B",
+      "quantization": "Q4",
+      "configuration": "Thinking off, Ollama",
+      "mode": "generative",
+      "questions": 18821,
+      "correct": 10561,
+      "totalSeconds": 8170.045174
+    },
+    {
+      "id": "jevk5-4b",
+      "run": "jevk5-4b-v03-q5-full",
+      "label": "JevK5 4B v0.3",
+      "quantization": "Q5_K_M",
+      "configuration": "JevK5GGUF choice readout, one pass",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 10504,
+      "totalSeconds": 4538.33421619935
+    },
+    {
+      "id": "bielik-one-full",
+      "run": "bielik-one-full",
+      "label": "Bielik-One 4B r1",
+      "quantization": "Q4_K_M",
+      "configuration": "Community GGUF, decision tokens",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 10491,
+      "totalSeconds": 3179.069557
+    },
+    {
+      "id": "four-model-full-bielik-4.5b",
+      "run": "four-model-full-bielik-4.5b",
+      "label": "Bielik 4.5B v3.0",
+      "quantization": "Q8_0",
+      "configuration": "Structured generation",
+      "mode": "generative",
+      "questions": 18821,
+      "correct": 10212,
+      "totalSeconds": 8129.042432
+    },
+    {
+      "id": "qwen3-8b-fast-full",
+      "run": "qwen3-8b-fast-corrected-full",
+      "label": "Qwen3 8B",
+      "quantization": "Ollama local model",
+      "configuration": "Corrected Polish prompt, thinking off",
+      "mode": "generative",
+      "questions": 18821,
+      "correct": 10192,
+      "totalSeconds": 7138.968537
+    },
+    {
+      "id": "onejev-4b",
+      "run": "onejev-4b-q4-full",
+      "label": "OneJev 4B",
+      "quantization": "Q4_K_M",
+      "configuration": "Community GGUF, qev System One choice probabilities",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 10028,
+      "totalSeconds": 3359.5168366980797
+    },
+    {
+      "id": "qwen35-4b",
+      "run": "qwen35-4b-fast-plain-full",
+      "label": "Qwen3.5 4B",
+      "quantization": "Q4_K_M",
+      "configuration": "Plain answer, thinking off",
+      "mode": "generative",
+      "questions": 18821,
+      "correct": 9883,
+      "totalSeconds": 3583.829634
+    },
+    {
+      "id": "ministral3-8b",
+      "run": "ministral3-8b-instruct-fast-plain-full",
+      "label": "Ministral 3 8B",
+      "quantization": "Q4_K_M",
+      "configuration": "Instruct 2512, plain answer, thinking off",
+      "mode": "generative",
+      "questions": 18821,
+      "correct": 9794,
+      "totalSeconds": 2614.14134
+    },
+    {
+      "id": "q5-two-way-nano-full",
+      "run": "q5-two-way-nano-full",
+      "label": "basal-omni 2.0 Nano",
+      "quantization": "Q5_K_M",
+      "configuration": "Bidirectional",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 9543,
+      "totalSeconds": 2679.2885604992043
+    },
+    {
+      "id": "evalengine",
+      "run": "evalengine-decision-4b-q4-full",
+      "label": "EvalEngine Decision 4B",
+      "quantization": "Q4_K_M",
+      "configuration": "One option order",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 9205,
+      "totalSeconds": 2664.6198028970975
+    },
+    {
+      "id": "d3-nano",
+      "run": "d3.1-nano-bf16-full",
+      "label": "d3.1-nano",
+      "quantization": "BF16",
+      "configuration": "Official PyTorch CUDA runtime",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 8895,
+      "totalSeconds": 3870.024898301519
+    },
+    {
+      "id": "liquid-d1",
+      "run": "liquid-d1-2b-q4-full",
+      "label": "Liquid D1 2B",
+      "quantization": "Q4_K_M",
+      "configuration": "One option order",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 8519,
+      "totalSeconds": 328.00844499719096
+    },
+    {
+      "id": "qwen35-08b",
+      "run": "qwen35-08b-fast-plain-full",
+      "label": "Qwen3.5 0.8B",
+      "quantization": "Q4_K_M",
+      "configuration": "Plain answer, thinking off",
+      "mode": "generative",
+      "questions": 18821,
+      "correct": 5334,
+      "totalSeconds": 1791.3487930000001
+    },
+    {
+      "id": "laya",
+      "run": "laya-q8-full",
+      "label": "Laya Multilingual",
+      "quantization": "Q8_0",
+      "configuration": "Community GGUF, decision",
+      "mode": "decision",
+      "questions": 18821,
+      "correct": 5169,
+      "totalSeconds": 261.2642760986637
+    }
+  ],
+  "cloud": {
+    "label": "GPT-6 Luna",
+    "model": "gpt-6-luna",
+    "configuration": "OpenAI Batch API, reasoning disabled",
+    "questions": 18821,
+    "correct": 15041
+  }
+}

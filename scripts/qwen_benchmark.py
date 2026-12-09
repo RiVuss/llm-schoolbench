@@ -1,4 +1,4 @@
-﻿"""Resumable Ollama evaluation; truncations and invalid answers remain visible."""
+"""Resumable Ollama evaluation; truncations and invalid answers remain visible."""
 import argparse
 import hashlib
 import json
@@ -25,7 +25,7 @@ def main():
     a.output.mkdir(parents=True, exist_ok=True)
     meta = {'dataset_sha256': digest(DATA), 'model': a.model, 'think': a.thinking,
             'max_total_output_tokens': a.max_tokens, 'temperature': 0, 'target_count': len(rows),
-            'prompt': 'Wybierz jednÄ… poprawnÄ… odpowiedĹş. W odpowiedzi koĹ„cowej podaj tylko jej literÄ™.',
+            'prompt': 'Wybierz jedną poprawną odpowiedź. W odpowiedzi końcowej podaj tylko jej literę.',
             'runtime': 'Ollama http://127.0.0.1:11434', 'concurrency': 1, 'output_format': 'json_schema_answer',
             'order': 'dataset order', 'timing': 'client wall time after warmup'}
     m = a.output / 'metadata.json'

@@ -1,4 +1,4 @@
-﻿"""Run Gemma GGUF with a llama.cpp reasoning budget and resumable results."""
+"""Run Gemma GGUF with a llama.cpp reasoning budget and resumable results."""
 import argparse
 import json
 import random
@@ -18,7 +18,7 @@ MODELS = {
     '12b': Path(r'H:\OllamaModels\blobs\sha256-bb722270d54346adc198f213851dbe0207e87c3ecf2a0aff4d92262726215391'),
 }
 BASE = 'http://127.0.0.1:18081'
-PROMPT = 'Wybierz jednÄ… poprawnÄ… odpowiedĹş. W odpowiedzi koĹ„cowej podaj tylko jej literÄ™.'
+PROMPT = 'Wybierz jedną poprawną odpowiedź. W odpowiedzi końcowej podaj tylko jej literę.'
 
 
 def http(path, body=None, timeout=600):

@@ -1,0 +1,24 @@
+{
+  "name": "schoolbench-motion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "check": "tsc --noEmit",
+    "refresh:data": "python tools/snapshot_benchmark.py && python tools/snapshot_clock.py",
+    "preview": "node tools/render.mjs preview",
+    "render": "node tools/render.mjs final"
+  },
+  "dependencies": {
+    "@remotion/fonts": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.548",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

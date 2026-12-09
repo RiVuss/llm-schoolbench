@@ -1,18 +1,17 @@
-# Skrypty
+# Skrypty benchmarku
 
-Polecenia uruchamiaj z katalogu głównego repozytorium. Część skryptów wymaga lokalnych plików, portów i modeli opisanych w [instrukcji odtwarzania](../docs/REPRODUCIBILITY.md).
+Polecenia uruchamiaj z katalogu głównego repozytorium. Ścieżki modeli, narzędzi i porty odzwierciedlają oryginalne stanowisko. [Przygotowanie środowiska](../docs/REPRODUCIBILITY.md)
 
-| Skrypt | Przeznaczenie |
-|---|---|
-| `summarize_results.py` | Walidacja wszystkich pełnych przebiegów i eksport agregatu CSV. |
-| `benchmark.py` | Basal 2.0 4.5B i 11B; zapis ze wznowieniem. |
-| `gemma_benchmark.py` | Gemma przez Ollamę; zapis ze wznowieniem. |
-| `thinking_benchmark.py` | Gemma przez llama.cpp z osobnym limitem myślenia. |
-| `four_model_pilot.py` | Cztery Basale i Bieliki; losowa próbka lub pełny zbiór (`--sample 0`). |
-| `bielik_one_run.py` | Pełny przebieg Bielika-One przez llama.cpp; `--smoke` sprawdza niewielką próbkę. |
-| `start-night.ps1`, `start-gemma-512.ps1`, `start-gemma-budget-pilot.ps1` | Historyczne kolejki dla oryginalnego stanowiska. |
-| `pilot.py`, `bielik_reasoning_pilot.py`, `bielik_one_pilot.py` | Wczesne próby techniczne, nie pełny benchmark. |
-| `summarize_budget_pilot.py`, `summarize_four_model_pilot.py` | Podsumowania wcześniejszych prób. |
-| `verify_bielik_one.py` | Historyczna weryfikacja; zależy od plików pomocniczych w lokalnym `results/`. |
+| Zadanie | Skrypty |
+| --- | --- |
+| Basal i Bielik przez Ollamę | `benchmark.py`, `four_model_benchmark.py` |
+| Gemma, Qwen i pomiary z limitem myślenia | `gemma_benchmark.py`, `thinking_benchmark.py`, `qwen_benchmark.py`, `qwen_thinking_benchmark.py` |
+| Lokalne modele decyzyjne | `decision_gguf_full.py`, `bielik_one_run.py`, `jevk5_benchmark.py`, `onejev_benchmark.py` |
+| Basal i Omni w natywnym Q5 | `local_q5_queue.py`, `q5_prepare_full.py`, `q5_full_native.py` |
+| Kontrole konfiguracji i działania | `ollama_gpu_retest.py`, `verify_basal_max_tokens.py`, `verify_bielik_one.py`, `flash_throughput.py` |
+| Metody referencyjne INT8 i BF16 | `december_benchmark.py`, `basal3_pilot_server.py`, `bidirectional_reference.py` |
+| Chmurowy punkt odniesienia | `luna_batch.py` |
 
-Główne skrypty obsługują `--help`. Nie wszystkie stare próby są przenośne; niektóre korzystają z lokalnych ścieżek do dysku H: lub wymagają uruchomionego serwera.
+Skrypty w [queues/](queues/) zapisują kolejność i parametry przebiegów. Przy uruchomieniu `./scripts/queues/start-decision-experiments.ps1 -Plan` lub `./scripts/queues/start-gpu-retests.ps1 -Plan` można sprawdzić kolejność bez ładowania modeli. [Audyt GPU](../docs/GPU_PLACEMENT_AUDIT.md) · [Kolejka Q5](../docs/LOCAL_Q5_QUEUE.md)
+
+`flash_basal_cascade.py` odtwarza wcześniejsze eksperymenty ze stałym odsetkiem przekazywanych pytań. Film korzysta z raportu [stałych progów marginesu](../reports/cascade-fixed-thresholds.json). `summarize_results.py` zachowuje możliwość odtworzenia pierwotnego zestawienia 11 konfiguracji w lokalnym `results/historical-model-summary.csv`.

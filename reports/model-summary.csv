@@ -1,12 +1,34 @@
-run,model,quantization,mode,questions,correct,valid,accuracy,total_response_seconds,mean_response_seconds
-basal-11b-choice-v2,basal 2.0 max 11B,Q5_K_M,"decision, option keys hidden",18821,12483,18821,0.6632485,7190.707,0.382058
-four-model-full-omni-max,basal-omni 1.0 max,Q6_K,decision,18821,12439,18821,0.66091068,20321.691,1.079735
-gemma-e4b-think512-full,Gemma 4 E4B,Q4,"reasoning budget 512, llama.cpp",18821,12238,18821,0.65023112,110944.206,5.894703
-four-model-full-bielik-11b,Bielik 11B v3.2,Q4_K_M,structured generation,18821,12044,18821,0.63992349,29315.568,1.557599
-gemma-12b-fast,Gemma 4 12B,Q4,"thinking off, Ollama",18821,12017,18821,0.63848892,29733.483,1.579804
-basal-4.5b-choice-v2,basal 2.0 4.5B,Q5_K_M,"decision, option keys hidden",18821,10885,18821,0.57834334,2157.065,0.114609
-basal-4.5b-full,basal 2.0 4.5B,Q5_K_M,"earlier run, option keys shown",18821,10865,18821,0.5772807,4471.332,0.237571
-four-model-full-omni-preview,basal-omni 2.0 mini preview,Q6_K,experimental one-way GGUF,18821,10666,18821,0.5667074,6443.548,0.342359
-gemma-e4b-fast,Gemma 4 E4B,Q4,"thinking off, Ollama",18821,10561,18821,0.56112853,8170.045,0.434092
-bielik-one-full,Bielik-One 4B r1,Q4_K_M,"community GGUF, decision tokens",18821,10491,18821,0.55740928,3179.07,0.168911
-four-model-full-bielik-4.5b,Bielik 4.5B v3.0,Q8_0,structured generation,18821,10212,18821,0.54258541,8129.042,0.431913
+result_type,id,model,configuration,quantization,questions,correct,accuracy_pct,mean_response_ms,response_time_sum_seconds,basal_call_pct
+routing_replay,flash-basal-50pp,Flash to Basal,50 percentage-point cutoff,,18821,13614,72.334095,195.758105,3684.363295,46.750970
+routing_replay,flash-basal-20pp,Flash to Basal,20 percentage-point cutoff,,18821,13468,71.558366,139.799855,2631.173069,26.162266
+local,basal3,Basal 3.0 Max,"Native two-way, 39/51 GPU layers",Q5_K_M,18821,13150,69.868764,271.722894,5114.096584,
+local,flash,d3-flash,One option order,Q4_K_M,18821,12979,68.960204,68.547081,1290.124603,
+local,basal-11b-choice-v2,Basal 2.0 Max,"Native causal, 39/51 GPU layers",Q5_K_M,18821,12510,66.468307,270.124846,5084.019720,
+local,four-model-full-omni-max,basal-omni 1.0 Max,Decision,Q6_K,18821,12439,66.091068,1079.734901,20321.690573,
+local,gemma-e4b-think512-full,Gemma 4 E4B,"Reasoning budget 512, llama.cpp",Q4,18821,12238,65.023112,5894.703029,110944.205710,
+local,four-model-full-bielik-11b,Bielik 11B v3.2,"Structured generation, 46 GPU layers",Q4_K_M,18821,12044,63.992349,752.180423,14156.787734,
+local,gemma,Gemma 4 12B,"Thinking off, Ollama",Q4,18821,12017,63.848892,1579.803590,29733.483371,
+local,d3,d3-mini,Decision,Q4_K_M,18821,11902,63.237873,52.236264,983.138722,
+local,pplx-decider,PPLX Decider Flash v13,One option order,Q4_K_M,18821,11864,63.035970,45.136589,849.515744,
+local,clef-flash,Clef Flash,One option order,Q4_K_M,18821,11857,62.998778,84.920891,1598.296080,
+local,q5-two-way-omni-mini-full,Basal Omni 2.0 Mini,"Native two-way, 43/43 GPU layers",Q5_K_M,18821,11830,62.855321,20.524996,386.300951,
+local,bespoke-nimble,Bespoke Nimble 9B v3,One option order,Q4_K_M,18821,11753,62.446204,95.403853,1795.595921,
+local,q5-two-way-mini-full,Basal 3.0 Mini,Bidirectional,Q5_K_M,18821,11335,60.225280,71.940202,1353.986548,
+local,h2o-lightning,H2O Lightning v2,One option order,Q8_0,18821,10967,58.270018,43.399291,816.818061,
+local,basal-4.5b-choice-v2,Basal 2.0 4.5B,"Decision, option keys hidden",Q5_K_M,18821,10885,57.834334,114.609470,2157.064826,
+local,four-model-full-omni-preview,basal-omni 2.0 Mini Preview,Experimental one-way GGUF,Q6_K,18821,10666,56.670740,342.359475,6443.547676,
+local,gemma-e4b-fast,Gemma 4 E4B,"Thinking off, Ollama",Q4,18821,10561,56.112853,434.091981,8170.045174,
+local,jevk5-4b,JevK5 4B v0.3,"JevK5GGUF choice readout, one pass",Q5_K_M,18821,10504,55.809999,241.131407,4538.334216,
+local,bielik-one-full,Bielik-One 4B r1,"Community GGUF, decision tokens",Q4_K_M,18821,10491,55.740928,168.910768,3179.069557,
+local,four-model-full-bielik-4.5b,Bielik 4.5B v3.0,Structured generation,Q8_0,18821,10212,54.258541,431.913418,8129.042432,
+local,qwen3-8b-fast-full,Qwen3 8B,"Corrected Polish prompt, thinking off",Ollama local model,18821,10192,54.152277,379.308673,7138.968537,
+local,onejev-4b,OneJev 4B,"Community GGUF, qev System One choice probabilities",Q4_K_M,18821,10028,53.280910,178.498318,3359.516837,
+local,qwen35-4b,Qwen3.5 4B,"Plain answer, thinking off",Q4_K_M,18821,9883,52.510494,190.416537,3583.829634,
+local,ministral3-8b,Ministral 3 8B,"Instruct 2512, plain answer, thinking off",Q4_K_M,18821,9794,52.037618,138.894923,2614.141340,
+local,q5-two-way-nano-full,basal-omni 2.0 Nano,Bidirectional,Q5_K_M,18821,9543,50.704001,142.356334,2679.288560,
+local,evalengine,EvalEngine Decision 4B,One option order,Q4_K_M,18821,9205,48.908135,141.576951,2664.619803,
+local,d3-nano,d3.1-nano,Official PyTorch CUDA runtime,BF16,18821,8895,47.261038,205.622703,3870.024898,
+local,liquid-d1,Liquid D1 2B,One option order,Q4_K_M,18821,8519,45.263270,17.427790,328.008445,
+local,qwen35-08b,Qwen3.5 0.8B,"Plain answer, thinking off",Q4_K_M,18821,5334,28.340683,95.178194,1791.348793,
+local,laya,Laya Multilingual,"Community GGUF, decision",Q8_0,18821,5169,27.464003,13.881530,261.264276,
+cloud_reference,gpt-6-luna,GPT-6 Luna,"OpenAI Batch API, reasoning disabled",,18821,15041,79.916051,,,
